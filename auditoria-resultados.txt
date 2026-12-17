@@ -1,0 +1,69 @@
+﻿
+Desktop\anatomy-review\kit\make.py:17:import subprocess
+Desktop\anatomy-review\kit\make.py:34:    subprocess.run(list(cmd), check=True, cwd=ROOT)
+Desktop\anatomy-review\models\biceps-curl\web\build_page.py:3:    python tools/motion/models/biceps-curl/prep.py --web 
+anatomy-out/biceps-curl/web      # the tracked data, biceps_data.json
+Desktop\anatomy-review\models\biceps-curl\web\build_page.py:4:    python 
+tools/motion/models/biceps-curl/web/build_page.py [--out anatomy-out/biceps-curl/web]
+Desktop\anatomy-review\models\biceps-curl\web\build_page.py:7:and writes biceps-curl.html. The clip (biceps-curl.mp4, 
+short GOP so the slider seeks fast) and the poster
+Desktop\anatomy-review\models\biceps-curl\web\build_page.py:8:(biceps-curl-poster.webp, frame 0 under the overview 
+camera) sit next to it. Serve the folder over http: the clip needs byte
+Desktop\anatomy-review\models\biceps-curl\web\build_page.py:25:ap.add_argument("--out", 
+default="anatomy-out/biceps-curl/web")
+Desktop\anatomy-review\models\biceps-curl\web\build_page.py:36:for f in ("biceps-curl.mp4", "biceps-curl-poster.webp"):
+Desktop\anatomy-review\models\biceps-curl\web\build_page.py:38:out = os.path.join(a.out, "biceps-curl.html")
+Desktop\anatomy-review\models\biceps-curl\prep.py:13:    python models/biceps-curl/prep.py
+Desktop\anatomy-review\models\biceps-curl\prep.py:20:import subprocess
+Desktop\anatomy-review\models\biceps-curl\prep.py:32:ap.add_argument("--work", 
+default=os.path.join(os.path.abspath(os.environ.get("ANATOMY_OUT", "anatomy-out")), "biceps-curl"))
+Desktop\anatomy-review\models\biceps-curl\prep.py:49:    subprocess.run([FF, "-y", "-v", "error", "-i", a.clip, "-vf", 
+"minterpolate=fps=72:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
+Desktop\anatomy-review\models\biceps-curl\prep.py:188:    dict(t0=0.0, num="CURL", title="Biceps curl, cut open", 
+text="The elbow bends and the biceps shortens and thickens. Every angle on this screen is read off the picture.",
+Desktop\anatomy-review\models\biceps-curl\prep.py:200:    dict(t0=25.6, num="CURL", title="Biceps curl, cut open", 
+text="The elbow bends and the biceps shortens and thickens. Every angle on this screen is read off the picture.",
+Desktop\anatomy-review\models\biceps-curl\prep.py:299:    subprocess.run([FF, "-y", "-v", "error", "-i", a.clip, 
+"-vf", "scale=1036:-2", "-c:v", "libx264", "-crf", "27", "-g", "4", "-pix_fmt", "yuv420p",
+Desktop\anatomy-review\models\biceps-curl\prep.py:300:                    "-an", "-movflags", "+faststart", 
+os.path.join(a.web, "biceps-curl.mp4")], check=True)
+Desktop\anatomy-review\models\biceps-curl\prep.py:303:    cv2.imwrite(os.path.join(a.web, "biceps-curl-poster.webp"), 
+poster, [cv2.IMWRITE_WEBP_QUALITY, 80])
+Desktop\anatomy-review\models\biceps-curl\score.py:5:    python tools/motion/run_sfx.py 
+tools/motion/models/biceps-curl/score.py
+Desktop\anatomy-review\models\biceps-curl\score.py:17:TIMELINE = 
+os.path.join(os.path.abspath(os.environ.get("ANATOMY_OUT", "anatomy-out")), "biceps-curl", "build", "timeline.json")
+Desktop\anatomy-review\models\calf-raise\prep.py:18:import subprocess
+Desktop\anatomy-review\models\calf-raise\prep.py:40:    subprocess.run([FF, "-y", "-v", "error", "-i", CLIP, "-vf", 
+"minterpolate=fps=72:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
+Desktop\anatomy-review\models\calf-raise\prep.py:234:    subprocess.run([FF, "-y", "-v", "error", "-i", CLIP, "-vf", 
+"scale=1036:-2", "-c:v", "libx264", "-crf", "27", "-g", "4", "-pix_fmt", "yuv420p",
+Desktop\anatomy-review\models\push-up\prep.py:18:import subprocess
+Desktop\anatomy-review\models\push-up\prep.py:40:    subprocess.run([FF, "-y", "-v", "error", "-i", CLIP, "-vf", 
+"minterpolate=fps=72:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
+Desktop\anatomy-review\models\push-up\prep.py:227:    subprocess.run([FF, "-y", "-v", "error", "-i", CLIP, "-vf", 
+"scale=1036:-2", "-c:v", "libx264", "-crf", "27", "-g", "4", "-pix_fmt", "yuv420p",
+Desktop\anatomy-review\sfx\synth.py:14:import subprocess
+Desktop\anatomy-review\sfx\synth.py:28:    raw = subprocess.run(cmd, check=True, capture_output=True).stdout
+Desktop\anatomy-review\tools\music.py:21:import subprocess
+Desktop\anatomy-review\tools\music.py:75:    r = requests.post("https://api.elevenlabs.io/v1/music", 
+headers={"xi-api-key": key, "Content-Type": "application/json"},
+Desktop\anatomy-review\tools\music.py:84:    err = subprocess.run([FF, "-hide_banner", "-ss", f"{start}", "-t", 
+f"{dur}", "-i", path, "-af", "silencedetect=noise=-35dB:d=0.25",
+Desktop\anatomy-review\tools\music.py:90:    err = subprocess.run([FF, "-hide_banner", "-i", path, "-af", "ebur128", 
+"-f", "null", "-"], capture_output=True, text=True).stderr
+Desktop\anatomy-review\tools\music.py:135:    subprocess.run([sys.executable, os.path.join(ROOT, "run_sfx.py"), 
+a.score, "--timeline", timeline, "--out", fx], check=True, env=env)
+Desktop\anatomy-review\tools\music.py:159:    subprocess.run(args, check=True)
+Desktop\anatomy-review\capture.mjs:20:import {spawn} from 'node:child_process';
+Desktop\anatomy-review\capture.mjs:57:  const {execFileSync} = await import('node:child_process');
+Desktop\anatomy-review\paths.mjs:10:export const FFMPEG = process.env.FFMPEG || 'ffmpeg';
+Desktop\anatomy-review\paths.mjs:11:export const FFPROBE = process.env.FFPROBE || 'ffprobe';
+Desktop\anatomy-review\paths.mjs:12:export const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 
+'python' : 'python3');
+Desktop\anatomy-review\paths.mjs:15:export const DEPS = process.env.ANATOMY_DEPS || path.join(ROOT, 'node_modules');
+Desktop\anatomy-review\paths.mjs:17:export const CHROMIUM = process.env.CHROMIUM || undefined;
+Desktop\anatomy-review\paths.mjs:26:export const OUT = path.resolve(process.env.ANATOMY_OUT || 'anatomy-out');
+Desktop\anatomy-review\sheet.mjs:12:import {execFileSync} from 'node:child_process';
+
+
